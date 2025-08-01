@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Uyyala Jampala - Order Food Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><h1>Uyyala Jampala</h1></div>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search for dishes…">
+        <button id="search-btn"><i class="fa fa-search"></i></button>
+      </div>
+      <div class="header-icons">
+        <a href="#" id="wishlist-btn" class="icon-link"><i class="fa fa-heart"></i> Wishlist (<span id="wishlist-count">0</span>)</a>
+        <a href="#" id="cart-btn" class="icon-link"><i class="fa fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+        <a href="#" id="profile-btn" class="icon-link"><i class="fa fa-user"></i> Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-page-view" class="container">
+    <!-- Hero Slider Section -->
+    <section class="hero-slider-section">
+      <div class="hero-slider">
+        <div class="slider-container">
+          <div class="slide active">
+            <img src="https://picsum.photos/id/96/1200/400" alt="Special Offer 1">
+            <div class="slide-content">
+              <h2>🍽️ Special Biryani Offer</h2>
+              <p>Get 30% OFF on all Biryani orders above ₹500</p>
+              <button class="cta-btn">Order Now</button>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/id/312/1200/400" alt="Special Offer 2">
+            <div class="slide-content">
+              <h2>🎉 Free Delivery Weekend</h2>
+              <p>Free delivery on all orders this weekend. No minimum order!</p>
+              <button class="cta-btn">Explore Menu</button>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/id/835/1200/400" alt="Special Offer 3">
+            <div class="slide-content">
+              <h2>🥘 New Menu Launch</h2>
+              <p>Try our new South Indian specialties with authentic flavors</p>
+              <button class="cta-btn">Try Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Navigation arrows -->
+        <button class="slider-nav prev-btn" id="prev-btn">
+          <i class="fa fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav next-btn" id="next-btn">
+          <i class="fa fa-chevron-right"></i>
+        </button>
+        
+        <!-- Navigation dots -->
+        <div class="slider-dots">
+          <span class="dot active" data-slide="0"></span>
+          <span class="dot" data-slide="1"></span>
+          <span class="dot" data-slide="2"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section">
+      <h2>Menu</h2>
+      <div id="category-links-container" class="categories"></div>
+    </section>
+    <section class="menu-section">
+      <h2 id="main-list-title">Best Seller</h2>
+      <div id="main-items-container" class="menu-grid"></div>
+    </section>
+  </main>
+
+  <section id="category-page-view" class="container page-view">
+    <div class="category-page-header">
+      <button id="back-to-main-btn">&larr; Back to Menu</button>
+      <h2 id="category-page-title"></h2>
+    </div>
+    <div id="category-items-container" class="menu-grid"></div>
+  </section>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3 id="sidebar-title">Your Order</h3>
+      <button id="close-sidebar-btn" class="close-btn">&times;</button>
+    </div>
+    <div id="sidebar-content"></div>
+    <div id="sidebar-footer" class="sidebar-footer"></div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-auth-modal-btn" class="close-modal-btn">&times;</button>
+      <div id="login-form-container">
+        <h2>Login</h2>
+        <form id="login-form">
+          <input type="email" name="email" placeholder="Email Address" required>
+          <button type="button" class="send-otp-btn">Send OTP</button>
+          <div class="otp-container" style="display:none;">
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit" class="auth-btn">Confirm & Login</button>
+          </div>
+        </form>
+        <p>Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+      </div>
+      <div id="signup-form-container" style="display:none;">
+        <h2>Sign Up</h2>
+        <form id="signup-form">
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="email" name="email" placeholder="Email Address" required>
+          <button type="button" class="send-otp-btn">Send OTP</button>
+          <div class="otp-container" style="display:none;">
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit" class="auth-btn">Create Account</button>
+          </div>
+        </form>
+        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating Modal -->
+  <div id="rating-modal" class="modal">
+    <div class="modal-content rating-modal-content">
+      <button id="close-rating-modal-btn" class="close-modal-btn">&times;</button>
+      <div id="rating-modal-body">
+        <div class="rating-modal-header">
+          <img id="rating-item-image" src="" alt="Food Item" class="rating-item-image">
+          <div class="rating-item-info">
+            <h3 id="rating-item-name">Food Item Name</h3>
+            <p id="rating-item-category">Category</p>
+            <div class="current-rating">
+              <span class="rating-stars" id="current-rating-stars"></span>
+              <span id="current-rating-text">4.2 (125 reviews)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="rating-form-section">
+          <h4>Rate this dish:</h4>
+          <div class="interactive-rating">
+            <span class="rating-star interactive" data-rating="1">★</span>
+            <span class="rating-star interactive" data-rating="2">★</span>
+            <span class="rating-star interactive" data-rating="3">★</span>
+            <span class="rating-star interactive" data-rating="4">★</span>
+            <span class="rating-star interactive" data-rating="5">★</span>
+          </div>
+          <p class="rating-message" id="rating-message">Click stars to rate</p>
+        </div>
+        
+        <div class="review-form-section">
+          <h4>Write a review (optional):</h4>
+          <textarea id="review-text" placeholder="Share your experience with this dish..." rows="4"></textarea>
+        </div>
+        
+        <div class="rating-modal-actions">
+          <button id="submit-rating-btn" class="auth-btn" disabled>Submit Rating</button>
+          <button id="cancel-rating-btn" class="secondary-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-content checkout-modal-content">
+      <button id="close-checkout-modal-btn" class="close-modal-btn">&times;</button>
+      <h2>Checkout Details</h2>
+      <form id="checkout-form">
+        <div class="form-section">
+          <h3>Delivery Address</h3>
+          <input type="text" name="addressLine1" placeholder="Address Line 1" required>
+          <input type="text" name="addressLine2" placeholder="Address Line 2">
+          <input type="text" name="dNo" placeholder="D.No / House No." required>
+          <input type="text" name="area" placeholder="Area" required>
+          <input type="text" name="street" placeholder="Street" required>
+          <input type="text" name="city" placeholder="City" required>
+          <input type="text" name="state" placeholder="State" required>
+          <input type="text" name="country" placeholder="Country" required>
+          <button type="button" id="use-location-btn" class="secondary-btn">Use Current Location</button>
+        </div>
+        
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          
+          <!-- Card Payments -->
+          <div class="payment-method-group">
+            <h4>Card Payments</h4>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Credit Card" checked>
+                <span class="payment-label">
+                  <i class="fa fa-credit-card"></i> Credit Card
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Debit Card">
+                <span class="payment-label">
+                  <i class="fa fa-credit-card"></i> Debit Card
+                </span>
+              </label>
+            </div>
+            
+            <!-- Card Details Form -->
+            <div id="card-details" class="card-details-form">
+              <div class="card-input-row">
+                <input type="text" name="cardNumber" placeholder="Card Number" maxlength="19" id="card-number-input">
+              </div>
+              <div class="card-input-row">
+                <input type="text" name="expiryDate" placeholder="MM/YY" maxlength="5" id="expiry-input">
+                <input type="text" name="cvv" placeholder="CVV" maxlength="3" id="cvv-input">
+              </div>
+              <input type="text" name="cardholderName" placeholder="Cardholder Name">
+            </div>
+          </div>
+
+          <!-- UPI Payments -->
+          <div class="payment-method-group">
+            <h4>UPI Payments</h4>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Google Pay">
+                <span class="payment-label">
+                  <i class="fa fa-google"></i> Google Pay
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="PhonePe">
+                <span class="payment-label">
+                  <i class="fa fa-mobile"></i> PhonePe
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="UPI">
+                <span class="payment-label">
+                  <i class="fa fa-university"></i> Other UPI
+                </span>
+              </label>
+            </div>
+            
+            <!-- UPI Details Form -->
+            <div id="upi-details" class="upi-details-form" style="display: none;">
+              <input type="text" name="upiId" placeholder="Enter UPI ID (e.g., user@paytm)" id="upi-id-input">
+              <div class="upi-buttons">
+                <button type="button" class="upi-btn gpay-btn" data-upi="gpay">
+                  <i class="fa fa-google"></i> Pay with Google Pay
+                </button>
+                <button type="button" class="upi-btn phonepe-btn" data-upi="phonepe">
+                  <i class="fa fa-mobile"></i> Pay with PhonePe
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery -->
+          <div class="payment-method-group">
+            <h4>Other Options</h4>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                <span class="payment-label">
+                  <i class="fa fa-money-bill"></i> Cash on Delivery
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h3>Coupon Code</h3>
+          <input type="text" name="couponCode" placeholder="Enter Coupon Code">
+        </div>
+        
+        <button type="submit" class="auth-btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Help Center Modal -->
+  <div id="help-modal" class="modal">
+    <div class="modal-content help-modal-content">
+      <button id="close-help-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-question-circle"></i> Help Center</h2>
+      <div class="help-tabs">
+        <button class="help-tab active" data-tab="faq">FAQ</button>
+        <button class="help-tab" data-tab="ordering">Ordering</button>
+        <button class="help-tab" data-tab="delivery">Delivery</button>
+        <button class="help-tab" data-tab="payment">Payment</button>
+      </div>
+      <div class="help-content">
+        <div id="faq-content" class="tab-content active">
+          <div class="faq-item">
+            <h4>How do I place an order?</h4>
+            <p>Browse our menu, add items to cart, and proceed to checkout. You'll need to create an account first.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What are your delivery hours?</h4>
+            <p>We deliver 24/7! Kitchen hours are 10:00 AM - 11:00 PM, but pre-orders are accepted anytime.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Do you offer vegetarian options?</h4>
+            <p>Yes! We have a dedicated vegetarian menu with authentic Indian vegetarian dishes.</p>
+          </div>
+        </div>
+        <div id="ordering-content" class="tab-content">
+          <div class="faq-item">
+            <h4>Minimum order amount?</h4>
+            <p>₹100 for regular delivery. Free delivery on orders above ₹300.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Can I modify my order?</h4>
+            <p>Yes, within 5 minutes of placing the order. Contact us immediately.</p>
+          </div>
+        </div>
+        <div id="delivery-content" class="tab-content">
+          <div class="faq-item">
+            <h4>Delivery time?</h4>
+            <p>30-45 minutes for regular orders. 20-30 minutes for premium members.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Delivery areas?</h4>
+            <p>We deliver across Hyderabad within 15km radius from our kitchen.</p>
+          </div>
+        </div>
+        <div id="payment-content" class="tab-content">
+          <div class="faq-item">
+            <h4>Payment methods?</h4>
+            <p>Credit/Debit cards, UPI (Google Pay, PhonePe), and Cash on Delivery.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Is my payment secure?</h4>
+            <p>Yes, all payments are encrypted and processed through secure payment gateways.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div id="tracking-modal" class="modal">
+    <div class="modal-content tracking-modal-content">
+      <button id="close-tracking-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-truck"></i> Track Your Order</h2>
+      <div class="tracking-form">
+        <input type="text" id="order-id-input" placeholder="Enter your Order ID (e.g., UJ123456)" maxlength="10">
+        <input type="tel" id="phone-input" placeholder="Enter your phone number" maxlength="10">
+        <button id="track-order-btn" class="auth-btn">Track Order</button>
+      </div>
+      <div id="tracking-result" class="tracking-result" style="display: none;">
+        <div class="order-status">
+          <h3>Order #<span id="tracked-order-id"></span></h3>
+          <div class="status-timeline">
+            <div class="status-step completed">
+              <i class="fa fa-check-circle"></i>
+              <span>Order Confirmed</span>
+              <small>10:30 AM</small>
+            </div>
+            <div class="status-step completed">
+              <i class="fa fa-utensils"></i>
+              <span>Preparing</span>
+              <small>10:45 AM</small>
+            </div>
+            <div class="status-step active">
+              <i class="fa fa-motorcycle"></i>
+              <span>Out for Delivery</span>
+              <small>11:15 AM</small>
+            </div>
+            <div class="status-step">
+              <i class="fa fa-home"></i>
+              <span>Delivered</span>
+              <small>ETA 11:30 AM</small>
+            </div>
+          </div>
+          <div class="delivery-info">
+            <p><strong>Delivery Partner:</strong> Rajesh Kumar</p>
+            <p><strong>Contact:</strong> +91 98765 43210</p>
+            <p><strong>Estimated Time:</strong> 15 minutes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift Card Modal -->
+  <div id="gift-card-modal" class="modal">
+    <div class="modal-content gift-card-modal-content">
+      <button id="close-gift-card-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-gift"></i> Purchase Gift Card</h2>
+      <div class="gift-card-options">
+        <div class="gift-card-amounts">
+          <h4>Select Amount:</h4>
+          <div class="amount-buttons">
+            <button class="amount-btn" data-amount="500">₹500</button>
+            <button class="amount-btn" data-amount="1000">₹1000</button>
+            <button class="amount-btn" data-amount="2000">₹2000</button>
+            <button class="amount-btn" data-amount="5000">₹5000</button>
+          </div>
+          <div class="custom-amount">
+            <input type="number" id="custom-amount" placeholder="Enter custom amount" min="100" max="10000">
+          </div>
+        </div>
+        <div class="gift-card-details">
+          <h4>Gift Card Details:</h4>
+          <input type="text" placeholder="Recipient's Name" required>
+          <input type="email" placeholder="Recipient's Email" required>
+          <textarea placeholder="Personal message (optional)" rows="3"></textarea>
+        </div>
+        <button id="purchase-gift-card-btn" class="auth-btn">Purchase Gift Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catering Modal -->
+  <div id="catering-modal" class="modal">
+    <div class="modal-content catering-modal-content">
+      <button id="close-catering-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-users"></i> Catering Services</h2>
+      <div class="catering-form">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required>
+          <input type="tel" placeholder="Phone Number" required>
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email Address" required>
+          <input type="date" id="event-date" required>
+        </div>
+        <div class="form-row">
+          <input type="number" placeholder="Number of Guests" min="10" required>
+          <select required>
+            <option value="">Event Type</option>
+            <option value="wedding">Wedding</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="birthday">Birthday Party</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <textarea placeholder="Special Requirements & Menu Preferences" rows="4"></textarea>
+        <button id="submit-catering-btn" class="auth-btn">Request Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partner Registration Modal -->
+  <div id="partner-modal" class="modal">
+    <div class="modal-content partner-modal-content">
+      <button id="close-partner-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-motorcycle"></i> Become a Delivery Partner</h2>
+      <div class="partner-benefits">
+        <div class="benefit-item">
+          <i class="fa fa-rupee-sign"></i>
+          <span>Earn ₹15,000 - ₹25,000/month</span>
+        </div>
+        <div class="benefit-item">
+          <i class="fa fa-clock"></i>
+          <span>Flexible working hours</span>
+        </div>
+        <div class="benefit-item">
+          <i class="fa fa-shield-alt"></i>
+          <span>Insurance coverage</span>
+        </div>
+      </div>
+      <div class="partner-form">
+        <div class="form-row">
+          <input type="text" placeholder="Full Name" required>
+          <input type="tel" placeholder="Phone Number" required>
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email Address" required>
+          <input type="text" placeholder="City" required>
+        </div>
+        <div class="form-row">
+          <select required>
+            <option value="">Vehicle Type</option>
+            <option value="bike">Motorcycle</option>
+            <option value="scooter">Scooter</option>
+            <option value="bicycle">Bicycle</option>
+          </select>
+          <input type="text" placeholder="Vehicle Number" required>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" required>
+          <span>I have a valid driving license</span>
+        </label>
+        <button id="submit-partner-btn" class="auth-btn">Apply Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Us Modal -->
+  <div id="contact-modal" class="modal">
+    <div class="modal-content contact-modal-content">
+      <button id="close-contact-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-envelope"></i> Contact Us</h2>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <i class="fa fa-phone"></i>
+          <div>
+            <strong>Call Us</strong>
+            <p>+91 98765 43210</p>
+            <button class="contact-btn" onclick="window.open('tel:+919876543210')">Call Now</button>
+          </div>
+        </div>
+        <div class="contact-method">
+          <i class="fa fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp</strong>
+            <p>Quick support via WhatsApp</p>
+            <button class="contact-btn whatsapp-btn">Chat on WhatsApp</button>
+          </div>
+        </div>
+        <div class="contact-method">
+          <i class="fa fa-envelope"></i>
+          <div>
+            <strong>Email Support</strong>
+            <p>support@uyyalajampala.com</p>
+            <button class="contact-btn" onclick="window.open('mailto:support@uyyalajampala.com')">Send Email</button>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h4>Send us a message:</h4>
+        <form id="contact-form">
+          <div class="form-row">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+          </div>
+          <input type="text" placeholder="Subject" required>
+          <textarea placeholder="Your Message" rows="4" required></textarea>
+          <button type="submit" class="auth-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Share Modal -->
+  <div id="social-share-modal" class="modal">
+    <div class="modal-content social-share-modal-content">
+      <button id="close-social-share-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-share-alt"></i> Share Uyyala Jampala</h2>
+      <p>Help your friends discover amazing food!</p>
+      <div class="share-options">
+        <button class="share-btn facebook-share">
+          <i class="fab fa-facebook-f"></i>
+          Share on Facebook
+        </button>
+        <button class="share-btn whatsapp-share">
+          <i class="fab fa-whatsapp"></i>
+          Share on WhatsApp
+        </button>
+        <button class="share-btn twitter-share">
+          <i class="fab fa-twitter"></i>
+          Share on Twitter
+        </button>
+      </div>
+      <div class="share-link">
+        <label>Share this link:</label>
+        <div class="link-copy">
+          <input type="text" id="share-link-input" value="https://uyyalajampala.com" readonly>
+          <button id="copy-link-btn">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Special Offers Modal -->
+  <div id="offers-modal" class="modal">
+    <div class="modal-content offers-modal-content">
+      <button id="close-offers-modal-btn" class="close-modal-btn">&times;</button>
+      <h2><i class="fa fa-tags"></i> Special Offers</h2>
+      <div class="offers-list">
+        <div class="offer-card">
+          <div class="offer-badge">30% OFF</div>
+          <h4>Biryani Bonanza</h4>
+          <p>Get 30% off on all Biryani orders above ₹500</p>
+          <div class="offer-code">Code: <strong>BIRYANI30</strong></div>
+          <button class="use-offer-btn" data-code="BIRYANI30">Use Offer</button>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">FREE</div>
+          <h4>Free Delivery Weekend</h4>
+          <p>Free delivery on all orders this weekend</p>
+          <div class="offer-code">Code: <strong>FREEDEL</strong></div>
+          <button class="use-offer-btn" data-code="FREEDEL">Use Offer</button>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge">₹100 OFF</div>
+          <h4>First Time User</h4>
+          <p>₹100 off on your first order above ₹300</p>
+          <div class="offer-code">Code: <strong>WELCOME100</strong></div>
+          <button class="use-offer-btn" data-code="WELCOME100">Use Offer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-content">
+        <div class="newsletter-text">
+          <h2>🍽️ Stay Updated with Uyyala Jampala!</h2>
+          <p>Get exclusive offers, new menu updates, and special discounts delivered straight to your inbox.</p>
+        </div>
+        <div class="newsletter-form">
+          <form id="newsletter-form">
+            <div class="newsletter-input-group">
+              <input type="email" id="newsletter-email" placeholder="Enter your email address" required>
+              <button type="submit" class="newsletter-btn">
+                <i class="fa fa-paper-plane"></i> Subscribe
+              </button>
+            </div>
+            <p class="newsletter-privacy">
+              <i class="fa fa-shield-alt"></i> We respect your privacy. Unsubscribe anytime.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Footer -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="container">
+        <div class="footer-sections">
+          <!-- About Section -->
+          <div class="footer-section">
+            <div class="footer-logo">
+              <h3>🍽️ Uyyala Jampala</h3>
+              <p>Authentic flavors delivered to your doorstep. Experience the taste of traditional Indian cuisine with a modern twist.</p>
+            </div>
+            <div class="footer-social">
+              <h4>Follow Us</h4>
+              <div class="social-links">
+                <a href="#" class="social-link facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link youtube"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link whatsapp"><i class="fab fa-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fa fa-utensils"></i> Menu</a></li>
+              <li><a href="#"><i class="fa fa-star"></i> Best Sellers</a></li>
+              <li><a href="#"><i class="fa fa-tags"></i> Special Offers</a></li>
+              <li><a href="#"><i class="fa fa-gift"></i> Gift Cards</a></li>
+              <li><a href="#"><i class="fa fa-users"></i> Catering</a></li>
+              <li><a href="#"><i class="fa fa-motorcycle"></i> Become a Partner</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Support -->
+          <div class="footer-section">
+            <h4>Customer Support</h4>
+            <ul class="footer-links">
+              <li><a href="#"><i class="fa fa-question-circle"></i> Help Center</a></li>
+              <li><a href="#"><i class="fa fa-truck"></i> Track Your Order</a></li>
+              <li><a href="#"><i class="fa fa-undo"></i> Returns & Refunds</a></li>
+              <li><a href="#"><i class="fa fa-file-alt"></i> Terms & Conditions</a></li>
+              <li><a href="#"><i class="fa fa-shield-alt"></i> Privacy Policy</a></li>
+              <li><a href="#"><i class="fa fa-envelope"></i> Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="footer-section">
+            <h4>Contact Information</h4>
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fa fa-map-marker-alt"></i>
+                <div>
+                  <strong>Address</strong>
+                  <p>123 Food Street, Hyderabad<br>Telangana, India - 500001</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa fa-phone"></i>
+                <div>
+                  <strong>Phone</strong>
+                  <p>+91 98765 43210<br>+91 87654 32109</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa fa-envelope"></i>
+                <div>
+                  <strong>Email</strong>
+                  <p>info@uyyalajampala.com<br>support@uyyalajampala.com</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fa fa-clock"></i>
+                <div>
+                  <strong>Hours</strong>
+                  <p>Mon-Sun: 10:00 AM - 11:00 PM<br>Delivery: 24/7</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <div class="footer-copyright">
+              <p>&copy; 2025 Uyyala Jampala. All Rights Reserved. | Made with ❤️ in India</p>
+            </div>
+            <div class="footer-apps">
+              <span>Download Our App:</span>
+              <a href="#" class="app-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" height="40">
+              </a>
+              <a href="#" class="app-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" height="40">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
